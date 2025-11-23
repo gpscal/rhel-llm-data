@@ -1,0 +1,10 @@
+{"instruction": "How do I check disk space?", "input": "", "output": "df -h", "source": "my_custom_data"}
+{"instruction": "Show free memory", "input": "", "output": "free -h", "source": "my_custom_data"}
+{"instruction": "Display system uptime", "input": "", "output": "uptime", "source": "my_custom_data"}
+{"instruction": "List all users", "input": "", "output": "cat /etc/passwd", "source": "my_custom_data"}
+{"instruction": "Show current user", "input": "", "output": "whoami", "source": "my_custom_data"}
+{"instruction": "Create directory named projects", "input": "", "output": "mkdir projects", "source": "my_custom_data"}
+{"instruction": "Remove empty directory", "input": "", "output": "rmdir dirname", "source": "my_custom_data"}
+{"instruction": "Copy file to backup", "input": "", "output": "cp file.txt file.txt.bak", "source": "my_custom_data"}
+{"instruction": "Find files modified in last 7 days", "input": "", "output": "find . -mtime -7", "source": "my_custom_data"}
+{"instruction": "Search for text in files", "input": "", "output": "grep -r 'search_term' .", "source": "my_custom_data"}

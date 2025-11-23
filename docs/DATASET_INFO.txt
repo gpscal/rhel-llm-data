@@ -1,0 +1,219 @@
+╔════════════════════════════════════════════════════════════════════════╗
+║                    DATASET INFORMATION & GUIDE                         ║
+╚════════════════════════════════════════════════════════════════════════╝
+
+📊 WHAT THE DATASETS CONSIST OF
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+The datasets are in JSONL format (JSON Lines - one JSON per line).
+
+Each example has this structure:
+{
+  "instruction": "The question or command description",
+  "input": "",
+  "output": "The bash command or answer",
+  "source": "where it came from"
+}
+
+
+📁 CURRENT DATASETS (1,346 Examples Total)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. aelhalili/bash-commands-dataset (472 examples - 35.1%)
+   └─ Natural language prompts → Bash commands
+   └─ Example: "Move a file from Desktop to Downloads" → "mv ~/Desktop/x ~/Downloads/"
+
+2. mrheinen/linux-commands (452 examples - 33.6%)
+   └─ Linux command-line operations
+   └─ Example: "Execute this Linux command: ssh-keygen" → "ssh-keygen -t rsa..."
+
+3. Original RHCSA Data (274 examples - 20.4%)
+   └─ Your original collected RHCSA examples
+   └─ Topics: networking, storage, users, services
+
+4. harpomaxx/unix-commands (76 examples - 5.6%)
+   └─ Real-world Unix command examples
+   └─ Example: "What does this command do: iptables -L" → "iptables -L"
+
+5. poppaea/Linux_Command_Classification (72 examples - 5.3%)
+   └─ Categorized Linux commands by intent
+   └─ Example: "Perform NetworkOperations" → "netstat -s -p"
+
+
+✅ YES, YOU CAN MAKE YOUR OWN!
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+I've created tools to make it SUPER EASY to add your own examples!
+
+
+🚀 METHOD 1: Simple Python Script (EASIEST!)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Edit add_custom_data.py and add your examples:
+
+    nano add_custom_data.py
+
+Look for this section:
+    my_examples = [
+        ("your question", "your command"),
+        ("another question", "another command"),
+    ]
+
+Add as many as you want, then run:
+    python3 add_custom_data.py
+
+
+📝 METHOD 2: Direct Text Editing
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Edit the JSONL file directly:
+
+    nano custom_dataset_template.jsonl
+
+Add lines like:
+{"instruction": "How do I check disk space?", "input": "", "output": "df -h"}
+{"instruction": "Create user alice", "input": "", "output": "useradd alice"}
+
+
+🔄 COMPLETE WORKFLOW TO ADD YOUR DATA
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Step 1: Create your examples
+    python3 add_custom_data.py
+
+Step 2: Merge with existing data
+    python3 merge_custom_into_training.py
+
+Step 3: Re-train tokenizer
+    source venv/bin/activate
+    python3 train_tokenizer.py
+
+Step 4: Re-train model
+    python3 train_model.py
+
+Step 5: Test
+    python3 inference_test.py
+
+
+📖 EXAMPLE TEMPLATES YOU CAN COPY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+File Management:
+{"instruction": "How do I list files?", "input": "", "output": "ls -la"}
+{"instruction": "Copy file to backup", "input": "", "output": "cp file.txt file.bak"}
+{"instruction": "Find .log files", "input": "", "output": "find . -name '*.log'"}
+
+User Management:
+{"instruction": "Create user john", "input": "", "output": "useradd john"}
+{"instruction": "Set password for john", "input": "", "output": "passwd john"}
+{"instruction": "Delete user john", "input": "", "output": "userdel john"}
+
+Storage:
+{"instruction": "Create partition", "input": "", "output": "fdisk /dev/sda"}
+{"instruction": "Format as ext4", "input": "", "output": "mkfs.ext4 /dev/sda1"}
+{"instruction": "Mount partition", "input": "", "output": "mount /dev/sda1 /mnt"}
+
+Networking:
+{"instruction": "Configure static IP", "input": "", "output": "nmcli con mod eth0 ipv4.addresses 192.168.1.100/24"}
+{"instruction": "Set DNS server", "input": "", "output": "nmcli con mod eth0 ipv4.dns 8.8.8.8"}
+{"instruction": "Restart network", "input": "", "output": "systemctl restart NetworkManager"}
+
+Services:
+{"instruction": "Start httpd", "input": "", "output": "systemctl start httpd"}
+{"instruction": "Enable httpd at boot", "input": "", "output": "systemctl enable httpd"}
+{"instruction": "Check httpd status", "input": "", "output": "systemctl status httpd"}
+
+
+📊 FILES YOU HAVE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Datasets:
+    final/training_data_train.jsonl              (1,076 examples)
+    final/training_data_validation.jsonl         (135 examples)
+    final/training_data_test.jsonl               (135 examples)
+    final/training_data_full.jsonl               (1,346 total)
+    downloaded_datasets/combined_dataset.jsonl   (1,072 from Hugging Face)
+
+Templates:
+    custom_dataset_template.jsonl    (10 example templates)
+
+Scripts:
+    add_custom_data.py               (Easy way to add examples)
+    merge_custom_into_training.py    (Merge your data)
+    download_datasets.py             (Download from Hugging Face)
+
+Documentation:
+    HOW_TO_CREATE_DATASETS.md        (Complete guide)
+    DATASET_INFO.txt                 (This file)
+
+
+💡 TIPS FOR CREATING GOOD DATASETS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. ASK THE SAME THING DIFFERENT WAYS
+   ✓ "How do I list files?"
+   ✓ "Show all files"
+   ✓ "Display directory contents"
+   → All map to: "ls -la"
+
+2. INCLUDE VARIATIONS
+   ✓ "Create user" → "useradd username"
+   ✓ "Create user with home dir" → "useradd -m username"
+   ✓ "Create user with UID 2000" → "useradd -u 2000 username"
+
+3. COVER ALL DIFFICULTY LEVELS
+   ✓ Basic: "Copy a file" → "cp source dest"
+   ✓ Intermediate: "Copy directory" → "cp -r source dest"
+   ✓ Advanced: "Copy with permissions" → "cp -a source dest"
+
+4. TEST YOUR COMMANDS FIRST
+   Make sure the commands actually work before adding them!
+
+5. BE SPECIFIC
+   ✗ "Configure network" (too vague)
+   ✓ "Configure static IP address" (specific)
+
+
+🎯 GOAL: 10,000+ Examples
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Current:  1,346 examples
+Target:   10,000+ examples
+Your part: Add 100-500 custom RHCSA examples
+
+The more examples, the better the model!
+
+
+📚 DOCUMENTATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Full guide:
+    cat HOW_TO_CREATE_DATASETS.md
+
+Quick reference:
+    cat DATASET_INFO.txt (this file)
+
+Complete summary:
+    cat FINAL_SUMMARY.md
+
+
+🚀 QUICK START
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Want to add 10 examples right now?
+
+    # 1. Edit the script and add your examples
+    nano add_custom_data.py
+
+    # 2. Run it
+    python3 add_custom_data.py
+
+    # 3. Merge with training data
+    python3 merge_custom_into_training.py
+
+    # 4. Re-train
+    source venv/bin/activate
+    python3 train_model.py
+
+That's it!
+
